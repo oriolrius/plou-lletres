@@ -1,0 +1,4 @@
+dades/
+__pycache__/
+.venv/
+.codegraph/

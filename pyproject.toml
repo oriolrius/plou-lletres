@@ -1,0 +1,15 @@
+[project]
+name = "plou-lletres"
+version = "0.1.0"
+description = "Joc en català per aprendre mecanografia: lliçons curtes i pluja de paraules"
+requires-python = ">=3.11"
+dependencies = []
+
+[tool.uv]
+package = false
+
+[tool.commitizen]
+name = "cz_conventional_commits"
+version_provider = "pep621"
+tag_format = "v$version"
+update_changelog_on_bump = true

@@ -1,0 +1,32 @@
+# Cada push: proves + build. Cada tag v*: també publica la imatge al registre.
+# Secret necessari: REGISTRY_TOKEN.
+name: proves + imatge
+on:
+  push:
+    branches: ['**']
+    tags: ['v*']
+env:
+  REGISTRY: git.oriolrius.cat
+  IMAGE: oriolrius/plou-lletres
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Eines
+        run: apt-get update && apt-get install -y --no-install-recommends git docker.io ca-certificates
+      - name: Codi
+        run: git clone --depth 1 --branch "${{ gitea.ref_name }}" "https://oriolrius:${{ secrets.REGISTRY_TOKEN }}@$REGISTRY/$IMAGE.git" src
+      - name: Proves i build
+        run: docker build -t "plou-ci:${{ gitea.sha }}" src
+      - name: Publica (només tags)
+        if: startsWith(gitea.ref, 'refs/tags/')
+        run: |
+          set -eu
+          echo "${{ secrets.REGISTRY_TOKEN }}" | docker login "$REGISTRY" -u oriolrius --password-stdin
+          for t in "${{ gitea.ref_name }}" latest; do
+            docker tag "plou-ci:${{ gitea.sha }}" "$REGISTRY/$IMAGE:$t"
+            docker push "$REGISTRY/$IMAGE:$t"
+          done
+      - name: Neteja
+        if: always()
+        run: docker rmi -f "plou-ci:${{ gitea.sha }}" || true
