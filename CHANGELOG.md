@@ -1,3 +1,9 @@
+## v0.2.0 (2026-12-23)
+
+### Feat
+
+- sis jocs nous, 109 lliçons, entrenament del dia i medalles de velocitat
+
 ## v0.1.0 (2026-12-22)
 
 ### Feat
