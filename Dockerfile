@@ -11,7 +11,7 @@ COPY web ./web
 # Sense proves verdes no hi ha imatge.
 COPY --from=proves-web /fet /tmp/fet
 COPY proves/prova_servidor.py ./proves/
-RUN python -W ignore proves/prova_servidor.py && rm -rf proves /tmp/fet __pycache__ && mkdir /dades && chown 65532:65532 /dades
+RUN python -W ignore proves/prova_servidor.py && chmod -R a+rX /app && rm -rf proves /tmp/fet __pycache__ && mkdir /dades && chown 65532:65532 /dades
 ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1
 USER 65532:65532
 EXPOSE 8790

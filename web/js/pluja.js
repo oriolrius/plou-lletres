@@ -168,8 +168,9 @@ export class Pluja {
   }
   acaba(guanya) {
     this.estat = "fi"; escolta(null);
-    this.tFi = setTimeout(() => this.onFi({ guanya, punts: this.punts, be: this.be, mal: this.mal, segons: this.temps, cacades: this.cacades, ratxa: this.millorRatxa }), guanya ? 700 : 500);
+    this.tFi = setTimeout(() => this.onFi(this.resultat(guanya)), guanya ? 700 : 500);
   }
+  resultat(guanya = false) { return { guanya, punts: this.punts, be: this.be, mal: this.mal, segons: this.temps, cacades: this.cacades, ratxa: this.millorRatxa }; }
   pausa() { if (this.estat === "juga") { this.estat = "pausa"; escolta(null); } }
   repren() { if (this.estat === "pausa" || this.temps === 0) { this.estat = "juga"; escolta({ text: s => this.text(s), tecla: e => e.key === "Escape" && (this.onPausa(), true) }); } }
   tanca() { cancelAnimationFrame(this.raf); this.ro.disconnect(); clearTimeout(this.tFi); clearTimeout(this.tAvis); clearTimeout(this.tMenja); window.removeEventListener("blur", this.perdFocus); escolta(null); }

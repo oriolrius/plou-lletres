@@ -37,6 +37,38 @@ class Proves(unittest.TestCase):
         self.assertEqual(self.crida(f"/api/jugadors/{a['id']}", "DELETE")[0], 200)
         self.assertEqual([j["nom"] for j in self.crida("/api/jugadors")[1]], ["Altra"])
 
+    def test_jocs_i_medalles(self):
+        j = self.crida("/api/jugadors", "POST", {"nom": "Jocs"})[1]["id"]
+        def envia(**d):
+            return self.crida(f"/api/jugadors/{j}/resultats", "POST", {"completa": True, "precisio": .95, "ppm": 20, "segons": 60, **d})[1]
+        envia(llico="1-1", joc="castell"); envia(llico="lliure", joc="castell", punts=300); envia(llico="lliure", joc="castell", punts=200)
+        r = envia(llico="v-60", joc="regata", vel=104)
+        self.assertEqual((r["estrelles"], r["jugador"]["medalles"], r["jugador"]["regata"]), (3, [60, 80, 100], 104))
+        self.assertEqual((r["jugador"]["jocs"]["castell"]["cops"], r["jugador"]["jocs"]["castell"]["record"]), (3, 300))
+        self.assertGreater(r["jugador"]["jocs"]["regata"]["darrer"], r["jugador"]["jocs"]["castell"]["darrer"])
+        r = envia(llico="v-200", joc="regata", vel=230, precisio=.8)  # de pressa però amb massa errors
+        self.assertEqual(r["jugador"]["medalles"], [60, 80, 100])
+        r = envia(llico="dia", joc="cuques")
+        self.assertEqual((r["estrelles"], "dia" in r["jugador"]["llicons"]), (0, False))
+        for d in ({"joc": "escacs"}, {"joc": 3}, {"vel": -1}, {"vel": "x"}):
+            self.assertEqual(self.crida(f"/api/jugadors/{j}/resultats", "POST", {"llico": "1-1", **d})[0], 400)
+
+    def test_migra_la_v010(self):
+        import sqlite3
+        cami = Path(self.tmp.name) / "vella.db"
+        vell = servidor.ESQUEMA.replace(",\n  joc TEXT,\n  vel REAL NOT NULL DEFAULT 0", "")
+        self.assertNotIn("joc", vell)
+        c = sqlite3.connect(cami); c.executescript(vell)
+        c.execute("INSERT INTO jugadors(nom,nom_clau,barret) VALUES ('Roc','roc','barretina')")
+        c.execute("INSERT INTO llicons VALUES (1,'1-1',3,.97,12,2)")
+        c.execute("INSERT INTO sessions(jugador,llico,completa,precisio,ppm,punts,segons) VALUES (1,'lliure',1,.9,0,870,50)")
+        c.commit(); c.close()
+        for _ in range(2):  # engegar dues vegades no ha de fallar
+            d = servidor.Dades(cami)
+        with d.obre() as c:
+            j = d.jugador(c, 1)
+        self.assertEqual((j["llicons"]["1-1"]["estrelles"], j["barret"], j["jocs"]["pluja"]["record"], j["medalles"]), (3, "barretina", 870, []))
+
     def test_entrades_dolentes(self):
         j = self.crida("/api/jugadors", "POST", {"nom": "X"})[1]["id"]
         for d in ({"nom": ""}, {"nom": "x" * 17}, {"nom": 3}, {"nom": "ok", "color": "negre"}, {"nom": "ok", "color": []}):

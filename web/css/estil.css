@@ -13,6 +13,10 @@
 .mon-mar { --cel1: #A5E3E8; --cel2: #E6FAF3; }
 .mon-castell { --cel1: #FBC9A2; --cel2: #FEF0D6; }
 .mon-poble { --cel1: #26335F; --cel2: #6A7DB8; }
+.mon-bosc { --cel1: #C9E4C5; --cel2: #F3F4D8; }
+.mon-riu { --cel1: #B5E2F2; --cel2: #F4F7DC; }
+.mon-cel { --cel1: #2A2458; --cel2: #8C7CC4; }
+.mon-prat, .mon-riu { --terra: #6DBB55; } .mon-muntanya { --terra: #5F78B8; } .mon-mar { --terra: #F0D38C; } .mon-castell { --terra: #A2603F; } .mon-poble { --terra: #2B6B5B; } .mon-bosc { --terra: #3F7A45; } .mon-cel { --terra: #F1EEFF; }
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
 body { margin: 0; background: var(--cel1); min-height: 100vh; }
@@ -59,32 +63,35 @@ fieldset { border: 0; padding: 0; margin: 18px 0 0; display: flex; flex-wrap: wr
 .barra { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; gap: 12px 24px; padding: 8px 22px; background: #fff; box-shadow: 0 3px 0 rgba(23,54,66,.1); }
 .jo { display: flex; align-items: center; gap: 10px; border: 0; background: none; text-align: left; padding: 4px 8px 4px 0; border-radius: 14px; } .jo .granota { width: 48px; } .jo b { display: block; font-size: 1.15rem; font-weight: 600; line-height: 1.1; } .jo small { color: var(--suau); font-size: .82rem; }
 .barra nav { display: flex; gap: 4px; margin: 0 auto; } .barra nav button { border: 0; background: none; padding: 10px 16px; border-radius: 12px; font-weight: 500; font-size: 1.05rem; white-space: nowrap; } .barra nav button:not([aria-current]):hover { background: #EEF5F7; } .barra nav [aria-current] { background: var(--tinta); color: #fff; }
-.dades { display: flex; align-items: center; gap: 16px; } .avui { display: grid; font-size: .85rem; gap: 3px; white-space: nowrap; }
+.dades { display: flex; align-items: center; gap: 16px; } .avui { display: grid; gap: 3px; white-space: nowrap; border: 0; border-radius: 16px; padding: 6px 16px 7px; background: var(--groc); box-shadow: 0 4px 0 var(--groc-fosc); text-align: left; line-height: 1.15; } .avui b { font-weight: 600; font-size: 1.05rem; } .avui small { font: .82rem Andika, sans-serif; } .avui:active:enabled { transform: translateY(3px); box-shadow: 0 1px 0 var(--groc-fosc); } .avui:disabled { background: #EEF3F5; box-shadow: none; cursor: default; } .avui progress, .avui progress::-webkit-progress-bar { background: rgba(255,255,255,.75); }
 progress { appearance: none; -webkit-appearance: none; border: 0; height: 10px; width: 130px; border-radius: 9px; background: #DCE8EC; overflow: hidden; } progress::-webkit-progress-bar { background: #DCE8EC; } progress::-webkit-progress-value { background: var(--be); border-radius: 9px; transition: width .2s; } progress::-moz-progress-bar { background: var(--be); border-radius: 9px; }
 
 /* Mapa */
 .mon { position: relative; padding: 26px 24px 110px; background: linear-gradient(var(--cel1), var(--cel2)); overflow: hidden; } .mon > .paisatge { height: 190px; }
 .titol-mon { position: relative; display: flex; align-items: baseline; gap: 14px; max-width: 1080px; margin: 0 auto; } .titol-mon h2 { font-size: 2.1rem; font-weight: 700; } .titol-mon p { font-size: 1.1rem; }
-.mon-poble .titol-mon { color: #fff; }
+.mon-poble .titol-mon, .mon-cel .titol-mon { color: #fff; }
 .cami { position: relative; max-width: 1080px; margin: 62px auto 0; display: flex; justify-content: space-around; gap: 10px; }
 .corda { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; } .corda path { fill: none; stroke: #fff; stroke-width: 10; stroke-linecap: round; stroke-dasharray: 1 20; }
-.pas { position: relative; flex: 0 1 150px; border: 0; background: none; padding: 0; display: grid; justify-items: center; align-content: start; gap: 6px; } .pas:nth-of-type(even) { transform: translateY(38px); }
-.pedra { min-width: 88px; height: 82px; padding: 0 14px; border-radius: 30px; display: grid; place-items: center; background: #fff; font-weight: 700; font-size: 1.45rem; white-space: nowrap; box-shadow: 0 7px 0 rgba(23,54,66,.2); transition: transform .12s; }
-.pas:hover .pedra { transform: translateY(-4px); } .pas:focus-visible { outline: 0; } .pas:focus-visible .pedra { outline: 4px solid #1B6FD0; outline-offset: 4px; }
+.pas { position: relative; flex: 0 1 150px; display: grid; justify-items: center; align-content: start; gap: 6px; } .pas:nth-of-type(even) { transform: translateY(38px); }
+.pedra { border: 0; min-width: 88px; height: 82px; padding: 0 14px; border-radius: 30px; display: grid; place-items: center; background: #fff; font-weight: 700; font-size: 1.45rem; white-space: nowrap; box-shadow: 0 7px 0 rgba(23,54,66,.2); transition: transform .12s; }
+.pedra:hover { transform: translateY(-4px); }
+.parts { display: flex; gap: 5px; } .part { white-space: nowrap; min-width: 40px; height: 36px; padding: 0 6px; border: 0; border-radius: 18px; background: rgba(255,255,255,.94); font-weight: 600; font-size: 1rem; box-shadow: 0 3px 0 rgba(23,54,66,.18); } .part:hover { transform: translateY(-2px); } .part.fet { background: #DFF3D3; } .part.ara { background: var(--groc); box-shadow: 0 3px 0 var(--groc-fosc); } .part[aria-disabled] { background: rgba(230,238,241,.85); color: #48646F; box-shadow: none; transform: none; cursor: default; }
 .pas.repas .pedra { border-radius: 41px; font-size: 1.1rem; } .pas.fet .pedra { background: #DFF3D3; } .pas.ara .pedra { background: var(--groc); box-shadow: 0 7px 0 var(--groc-fosc); }
-.pas[aria-disabled] { cursor: default; } .pas[aria-disabled] .pedra { background: #E6EEF1; color: #48646F; transform: none; } .pas.no .pedra { animation: no .35s; }
+.pedra[aria-disabled] { cursor: default; } .pas .pedra[aria-disabled] { background: #E6EEF1; color: #48646F; transform: none; } .pas.no .pedra { animation: no .35s; }
 .pas small, .pas .estrelles { background: rgba(255,255,255,.92); border-radius: 12px; padding: 2px 10px; font: 700 .85rem/1.5 Andika, sans-serif; color: var(--tinta); } .pas .estrelles { font-size: 1.15rem; padding: 0 8px; }
 .aqui { position: absolute; top: -56px; width: 68px; animation: salta 1.6s ease-in-out infinite; } .pas.ara { padding-top: 0; z-index: 1; }
 @keyframes salta { 0%, 60%, 100% { transform: none; } 30% { transform: translateY(-12px); } }
 @keyframes no { 25% { transform: translateX(-7px); } 50% { transform: translateX(7px); } 75% { transform: translateX(-4px); } }
-.lliure { background: #2B6B5B; color: #fff; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 16px 40px; padding: 28px 24px 40px; } .lliure h2 { font-size: 1.7rem; } .lliure .boto { color: var(--tinta); }
+.sala { background: #2B6B5B; color: #fff; padding: 30px 24px 44px; text-align: center; } .sala h2 { font-size: 1.9rem; } .sala .cartes { max-width: 1080px; margin: 20px auto 0; }
+.cartes { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; } .carta { border: 0; border-radius: 20px; background: #fff; color: var(--tinta); padding: 14px 18px 16px; text-align: left; display: grid; gap: 2px; align-content: start; box-shadow: 0 5px 0 rgba(23,54,66,.25); transition: transform .12s; } .carta:hover { transform: translateY(-4px); } .carta b { font-size: 1.25rem; font-weight: 600; } .carta span, .carta small { font: .95rem/1.35 Andika, sans-serif; } .carta small { font-weight: 700; color: #2F6B3A; }
+.dialeg:has(.cartes) { max-width: 760px; } .dialeg .cartes { margin-top: 16px; } .dialeg .carta { background: #EEF6F8; }
 
 /* Lliçó */
 .llico { height: 100vh; height: 100dvh; display: flex; flex-direction: column; background: linear-gradient(var(--cel1), var(--cel2)); }
-.cap-llico { flex: none; display: flex; align-items: center; gap: 16px; padding: 10px 20px; } .cap-llico h1 { font-size: 1.5rem; white-space: nowrap; } .cap-llico .so { margin-left: auto; } .mon-poble .cap-llico h1 { color: #fff; }
-.fases { display: flex; gap: 8px; list-style: none; margin: 0 auto; } .fases + .so { margin-left: 0; } .fases li { padding: 6px 16px; border-radius: 20px; background: rgba(255,255,255,.6); font: 500 1rem Fredoka, sans-serif; } .fases .fet { background: #CFEBBF; } .fases .ara { background: var(--tinta); color: #fff; }
+.cap-llico { flex: none; display: flex; align-items: center; gap: 16px; padding: 10px 20px; } .cap-llico h1 { font-size: 1.5rem; white-space: nowrap; } .cap-llico .so { margin-left: auto; } .mon-poble .cap-llico h1, .mon-cel .cap-llico h1, .llico:has(.joc-cuques) .cap-llico h1 { color: #fff; }
+.fases { display: flex; gap: 8px; list-style: none; margin: 0 auto; } .llico:has(.joc-cuques) { background: #141C40; } .fases + .so { margin-left: 0; } .fases li { padding: 6px 16px; border-radius: 20px; background: rgba(255,255,255,.6); font: 500 1rem Fredoka, sans-serif; } .fases .fet { background: #CFEBBF; } .fases .ara { background: var(--tinta); color: #fff; }
 .escena { flex: 1; min-height: 0; display: flex; flex-direction: column; align-items: center; justify-content: space-evenly; gap: 10px; padding: 0 16px 0; }
-.feina { width: min(980px, 100%); text-align: center; } .titol-fase { font-size: 1.05rem; margin-bottom: 10px; } .mon-poble .titol-fase { color: #fff; } .titol-fase b { font-family: Fredoka; font-weight: 600; font-size: 1.25rem; margin-right: 6px; }
+.feina { width: min(980px, 100%); text-align: center; } .titol-fase { font-size: 1.05rem; margin-bottom: 10px; } .mon-poble .titol-fase, .mon-cel .titol-fase { color: #fff; } .titol-fase b { font-family: Fredoka; font-weight: 600; font-size: 1.25rem; margin-right: 6px; }
 .paper { background: #fff; border-radius: 28px; min-height: 142px; display: grid; place-items: center; padding: 14px 24px; box-shadow: 0 8px 0 rgba(23,54,66,.12); }
 .text-gran { font-weight: 700; font-size: clamp(2.6rem, 8vw, 4.8rem); line-height: 1.25; animation: entra .22s ease-out; } .text-gran.llarg { font-size: clamp(1.7rem, 4vw, 2.7rem); line-height: 1.45; }
 @keyframes entra { from { transform: translateY(-22px); opacity: 0; } }
@@ -112,6 +119,22 @@ progress { appearance: none; -webkit-appearance: none; border: 0; height: 10px; 
 .heroi { position: absolute; bottom: 12px; left: calc(50% - 75px); width: 150px; } .heroi .nineta { transform: translate(var(--ux, 0), var(--uy, 0)); transition: transform .1s; } .heroi.menja { animation: menja .3s; } .heroi.no { animation: no .3s; } @keyframes menja { 40% { transform: scale(1.1, .92); } }
 .marcador { position: absolute; inset: 8px 18px auto; display: flex; gap: 10px; } .fitxa { background: rgba(255,255,255,.93); border-radius: 18px; padding: 6px 16px; font-weight: 500; font-size: 1.1rem; } .fitxa b { font-weight: 700; } .vides { margin-left: auto; display: flex; gap: 4px; } .cor { width: 26px; height: 26px; fill: #E4483B; stroke: #8E2418; stroke-width: 1.5; } .cor.buit { fill: none; stroke: #8FA5AD; }
 .avis { position: absolute; top: 30%; left: 0; right: 0; text-align: center; font-weight: 700; font-size: clamp(2.2rem, 6vw, 3.6rem); color: #fff; -webkit-text-stroke: 10px var(--tinta); paint-order: stroke fill; pointer-events: none; animation: avis 1.5s both; } @keyframes avis { 0% { transform: scale(.6); opacity: 0; } 15% { transform: scale(1.08); opacity: 1; } 22%, 80% { transform: none; opacity: 1; } 100% { opacity: 0; } }
+
+/* Altres jocs */
+.escena:has(.joc) { padding: 0 !important; } .joc { position: relative; flex: 1; align-self: stretch; overflow: hidden; } .tauler { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; } .tauler text { font-family: Fredoka, sans-serif; } .tauler .mostra text { font-family: Andika, sans-serif; }
+.joc-cuques { background: linear-gradient(#141C40, #2F4A78); }
+.pindola rect { fill: #fff; stroke: #4FA9E0; stroke-width: 3; } .pindola.viva rect { stroke: #FFB400; stroke-width: 6; } .tauler .pindola text { font-family: Andika, sans-serif; font-weight: 700; fill: var(--tinta); } .pindola .fet { fill: #6FA56C; }
+.sobre-cel { paint-order: stroke; stroke: rgba(255,255,255,.85); stroke-width: 7px; stroke-linejoin: round; }
+.tauler .no { animation: no .35s; } .buit { fill: rgba(255,255,255,.4); stroke: var(--tinta); stroke-width: 4; stroke-dasharray: 9 8; opacity: .6; }
+.paper-joc { position: absolute; left: 50%; bottom: clamp(10px, 4%, 40px); transform: translateX(-50%); width: max-content; max-width: calc(100% - 24px); background: #fff; border-radius: 26px; padding: 10px 28px 12px; box-shadow: 0 7px 0 rgba(23,54,66,.2); text-align: center; }
+.paper-joc .linia { font-weight: 700; font-size: clamp(1.7rem, 4.2vw, 3rem); line-height: 1.3; } .paper-joc .llarga { font-size: clamp(1.35rem, 3vw, 2.3rem); } .paper-joc .item { display: inline; } .joc .paper-joc .item + .item { margin-left: .7em; } .paper-joc .ll { border-bottom-width: 5px; }
+.caselles rect { fill: rgba(255,255,255,.14); stroke: rgba(255,255,255,.4); stroke-width: 3; } .caselles .ara rect { stroke: var(--groc); stroke-width: 6; } .caselles .plena rect { fill: #FFF3CC; } .tauler .caselles text { font-family: Andika, sans-serif; font-weight: 700; fill: var(--tinta); }
+.porta { fill: #FFF3CC; stroke: #FFB400; stroke-width: 6; } .nota circle { fill: var(--c); stroke: var(--tinta); stroke-width: 4; } .tauler .nota text { font-family: Andika, sans-serif; font-weight: 700; fill: #fff; } .nota.mal circle { stroke: var(--mal); stroke-width: 9; } .nota.feta { opacity: .25; } .nota.perduda { opacity: .35; }
+.bestia.content .cella { display: none; } .perill-foc .foc { filter: brightness(1.15); } .perill-foc .escut { animation: no .3s infinite; }
+
+/* Medalles i gràfic */
+.medalla { display: inline-grid; place-items: center; width: 58px; height: 58px; border-radius: 50%; border: 4px dashed #A9BCC4; color: #5F747D; font: 600 1.1rem Fredoka, sans-serif; } .medalla.guanyada { border: 5px solid #B57A00; background: radial-gradient(#FFE58A, #FFC933); color: var(--tinta); } .medalles { display: flex; flex-wrap: wrap; gap: 8px; } .xifres h3 { font: 600 1.05rem Fredoka, sans-serif; margin: 16px 0 8px; }
+.xifres .grafic { display: block; margin: 14px 0 0; } .grafic svg { width: 100%; height: 100px; background: #F3F8FA; border-radius: 10px; } .grafic polyline { fill: none; stroke: #2F7FB3; stroke-width: 3; vector-effect: non-scaling-stroke; stroke-linejoin: round; } .grafic .fita { stroke: #2F8A4A; stroke-width: 2; stroke-dasharray: 6 5; vector-effect: non-scaling-stroke; } .grafic figcaption { font-size: .85rem; color: var(--suau); }
 
 /* Final */
 .final { position: relative; min-height: 100vh; display: grid; place-items: center; padding: 24px 16px; background: linear-gradient(var(--cel1), var(--cel2)); }

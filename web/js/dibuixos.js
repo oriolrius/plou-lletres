@@ -5,13 +5,16 @@ export const COLORS = {
 };
 export const BARRETS = [
   { id: "cap", nom: "Sense res", com: "" },
-  { id: "flor", nom: "Flor", com: "Acaba El prat" },
+  { id: "flor", nom: "Flor", com: "Venç el drac del prat" },
   { id: "gorra", nom: "Gorra", com: "Aconsegueix 10 estrelles", estrelles: 10 },
-  { id: "barretina", nom: "Barretina", com: "Acaba La muntanya" },
-  { id: "busseig", nom: "Ulleres de bus", com: "Acaba El mar" },
+  { id: "barretina", nom: "Barretina", com: "Venç el drac de la muntanya" },
+  { id: "busseig", nom: "Ulleres de bus", com: "Venç el drac del mar" },
   { id: "paraigua", nom: "Fulla paraigua", com: "Aconsegueix 40 estrelles", estrelles: 40 },
-  { id: "corona", nom: "Corona", com: "Acaba El castell" },
-  { id: "mag", nom: "Barret de mag", com: "Acaba El poble" },
+  { id: "corona", nom: "Corona", com: "Venç el drac del castell" },
+  { id: "mag", nom: "Barret de mag", com: "Venç el drac del poble" },
+  { id: "bolet", nom: "Bolet", com: "Venç el drac del bosc" },
+  { id: "palla", nom: "Barret de palla", com: "Venç el drac del riu" },
+  { id: "astronauta", nom: "Casc espacial", com: "Venç el drac del cel" },
 ];
 const T = "#173642";
 const DARRERE = {
@@ -21,7 +24,10 @@ const DARRERE = {
   corona: `<path d="M68 52L60 4L82 24L100-6L118 24L140 4L132 52Z" fill="#FFCB2E" stroke="${T}" stroke-width="4" stroke-linejoin="round"/><circle cx="100" cy="34" r="6" fill="#E4483B"/><circle cx="80" cy="38" r="4" fill="#3E8EDE"/><circle cx="120" cy="38" r="4" fill="#3E8EDE"/>`,
   mag: `<path d="M64 50L108-40L136 50Z" fill="#5B3FA8" stroke="${T}" stroke-width="4" stroke-linejoin="round"/><ellipse cx="100" cy="50" rx="50" ry="10" fill="#46308A" stroke="${T}" stroke-width="4"/><g fill="#FFD23F"><path d="M100 4l3 7 7 1-5 5 1 7-6-4-6 4 1-7-5-5 7-1z"/><circle cx="114" cy="32" r="4"/><circle cx="86" cy="34" r="3"/></g>`,
 };
+DARRERE.bolet = `<path d="M44 52Q44-14 100-16Q156-14 156 52Q100 34 44 52Z" fill="#D9342B" stroke="${T}" stroke-width="4" stroke-linejoin="round"/><g fill="#fff"><circle cx="100" cy="6" r="10"/><circle cx="70" cy="22" r="7"/><circle cx="131" cy="24" r="8"/></g>`;
+DARRERE.palla = `<path d="M66 46Q66-4 100-4Q134-4 134 46Z" fill="#F2CF72" stroke="${T}" stroke-width="4"/><path d="M66 30H134V46H66Z" fill="#E4483B"/><ellipse cx="100" cy="48" rx="72" ry="12" fill="#F2CF72" stroke="${T}" stroke-width="4"/>`;
 const DAVANT = {
+  astronauta: `<ellipse cx="100" cy="74" rx="96" ry="82" fill="#CFEFFF" fill-opacity=".28" stroke="#fff" stroke-width="9"/><ellipse cx="100" cy="74" rx="101" ry="87" fill="none" stroke="${T}" stroke-width="3"/><path d="M36 38Q52 12 82 6" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round"/><path d="M190 10V-22" stroke="${T}" stroke-width="5"/><circle cx="190" cy="-26" r="8" fill="#E4483B" stroke="${T}" stroke-width="3"/>`,
   busseig: `<rect x="30" y="24" width="140" height="50" rx="24" fill="#BDEBFF" fill-opacity=".45" stroke="#F2602B" stroke-width="8"/><path d="M178 96V10Q178-6 164-6" fill="none" stroke="#F2602B" stroke-width="10" stroke-linecap="round"/>`,
   paraigua: `<path d="M172 172Q182 90 150 12" fill="none" stroke="#3C7A2B" stroke-width="7" stroke-linecap="round"/><path d="M58 0Q100-52 176-26Q214-8 214 34Q190 14 164 20Q140 2 112 14Q84-4 58 0Z" fill="#8FD14F" stroke="${T}" stroke-width="4" stroke-linejoin="round"/>`,
 };
@@ -52,6 +58,9 @@ const PAISATGES = {
   mar: `<path d="M0 110Q50 96 100 110T200 110T300 110T400 110T500 110T600 110T700 110T800 110T900 110T1000 110T1100 110T1200 110V200H0Z" fill="#6CCFDB"/><g transform="translate(900 112)"><path d="M-46 0H46L30 24H-30Z" fill="#E4572E"/><path d="M-2-6V-74L40-6Z" fill="#fff"/><path d="M-8-6V-58L-36-6Z" fill="#FFE3A3"/></g><path d="M0 138Q50 124 100 138T200 138T300 138T400 138T500 138T600 138T700 138T800 138T900 138T1000 138T1100 138T1200 138V200H0Z" fill="#35AFC4"/><path d="M0 178Q300 150 640 174T1200 166V200H0Z" fill="#F0D38C"/>`,
   castell: `<path d="M0 160Q300 80 620 120T1200 130V200H0Z" fill="#E9A98A"/>${torre(500, 60, 150)}${torre(640, 60, 150)}${torre(560, 80, 110)}${torre(700, 50, 100)}${torre(450, 50, 100)}<path d="M572 110V84l24 9z" fill="#E4483B"/><path d="M0 172Q300 140 640 168T1200 160V200H0Z" fill="#A2603F"/>`,
   poble: `<circle cx="1050" cy="42" r="26" fill="#FFF1C2"/><g fill="#fff"><circle cx="120" cy="30" r="2.5"/><circle cx="320" cy="60" r="2"/><circle cx="560" cy="24" r="2.5"/><circle cx="780" cy="50" r="2"/></g>${casa(120, 84, 60, "#F1C9A5", "#B9473B")}${casa(215, 74, 90, "#E8E1D3", "#7B52B8")}${casa(300, 90, 54, "#BFD8E0", "#B9473B")}${casa(780, 80, 74, "#F6D88A", "#2F7FB3")}${casa(870, 90, 50, "#F1C9A5", "#B9473B")}${casa(970, 70, 84, "#E8E1D3", "#1C9381")}<path d="M0 172Q300 146 640 170T1200 160V200H0Z" fill="#2B6B5B"/>`,
+  bosc: `<path d="M0 130Q300 90 620 120T1200 110V200H0Z" fill="#6FA56B"/>${[40, 130, 210, 330, 420, 560, 650, 790, 880, 980, 1090, 1170].map((x, i) => `<path d="M${x - 34} ${138 + i % 3 * 6}L${x} ${20 + i % 4 * 14}L${x + 34} ${138 + i % 3 * 6}Z" fill="${i % 2 ? "#2F6B45" : "#3A7F50"}"/>`).join("")}<path d="M0 162Q300 130 640 156T1200 150V200H0Z" fill="#3F7A45"/>${[260, 730, 1040].map(x => `<g transform="translate(${x} 168)"><rect x="-6" y="-16" width="12" height="20" rx="5" fill="#F6E9CF"/><path d="M-20-12Q-18-34 0-34Q18-34 20-12Z" fill="#D9342B"/><circle cx="-6" cy="-22" r="3" fill="#fff"/><circle cx="7" cy="-19" r="2.5" fill="#fff"/></g>`).join("")}`,
+  riu: `<path d="M0 120Q240 60 520 112T1200 96V200H0Z" fill="#A9D98F"/>${arbre(120, 122)}${arbre(1060, 112, 1.1)}<path d="M560 108Q700 130 610 152T520 200H760Q700 170 760 146T640 106Z" fill="#4DB6CF"/><path d="M0 168Q260 140 540 172L520 200H0ZM760 200Q730 172 790 160Q1000 140 1200 160V200Z" fill="#6DBB55"/><path d="M548 158Q640 112 760 156" fill="none" stroke="#8A6242" stroke-width="12"/><path d="M548 140Q640 94 760 138M580 126V146M640 114V134M705 119V139" fill="none" stroke="#8A6242" stroke-width="5"/>`,
+  cel: `<g fill="#fff"><circle cx="90" cy="30" r="2.5"/><circle cx="300" cy="66" r="2"/><circle cx="520" cy="20" r="3"/><circle cx="840" cy="44" r="2.5"/><circle cx="1130" cy="24" r="2"/></g><circle cx="980" cy="60" r="34" fill="#F6C56B"/><ellipse cx="980" cy="62" rx="62" ry="12" fill="none" stroke="#E58F6B" stroke-width="7" transform="rotate(-14 980 62)"/><circle cx="220" cy="54" r="22" fill="#8FD3E8"/><g fill="#C9C4EE"><circle cx="80" cy="190" r="62"/><circle cx="190" cy="196" r="76"/><circle cx="330" cy="200" r="58"/><circle cx="760" cy="204" r="70"/><circle cx="900" cy="196" r="64"/><circle cx="1080" cy="200" r="78"/></g><path d="M0 170Q60 140 130 164Q210 130 300 166Q400 140 480 170Q580 146 680 170Q780 140 880 168Q980 140 1080 166Q1150 146 1200 168V200H0Z" fill="#F1EEFF"/>`,
 };
 export const paisatge = mon => `<svg class="paisatge" viewBox="0 0 1200 200" preserveAspectRatio="xMidYMax slice" aria-hidden="true">${PAISATGES[mon]}</svg>`;
 
@@ -59,11 +68,11 @@ export const estrella = plena => `<svg class="estrella${plena ? " plena" : ""}" 
 export const estrelles = n => `<span class="estrelles" role="img" aria-label="${n} de 3 estrelles">${[1, 2, 3].map(i => estrella(i <= n)).join("")}</span>`;
 const ic = d => `<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
 export const IC = {
-  so: ic('<path d="M4 9.5v5h3.5L12 18.500V5.500L7.500 9.500zM15.500 9a4 4 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/>'),
-  mut: ic('<path d="M4 9.5v5h3.5L12 18.500V5.500L7.500 9.500zM16 9.500l5 5M21 9.500l-5 5"/>'),
+  so: ic('<path d="M4 9.5v5h3.5L12 18.500V5.500L7.5 9.500zM15.5 9a4 4 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/>'),
+  mut: ic('<path d="M4 9.5v5h3.5L12 18.500V5.500L7.5 9.500zM16 9.500l5 5M21 9.500l-5 5"/>'),
   surt: ic('<path d="M6 6l12 12M18 6L6 18"/>'),
   torna: ic('<path d="M15 5l-7 7 7 7"/>'),
-  pany: ic('<rect x="5" y="11" width="14" height="9" rx="2.500"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>'),
+  pany: ic('<rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>'),
   mes: ic('<path d="M12 5v14M5 12h14"/>'),
-  cor: p => `<svg class="cor${p ? "" : " buit"}" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21S3 15 3 8.700A4.700 4.700 0 0 1 12 6.500a4.700 4.700 0 0 1 9 2.200C21 15 12 21 12 21z"/></svg>`,
+  cor: p => `<svg class="cor${p ? "" : " buit"}" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21S3 15 3 8.700A4.7 4.7 0 0 1 12 6.500a4.7 4.7 0 0 1 9 2.200C21 15 12 21 12 21z"/></svg>`,
 };

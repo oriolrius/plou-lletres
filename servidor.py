@@ -16,7 +16,11 @@ from urllib.parse import unquote, urlsplit
 ARREL = Path(__file__).resolve().parent
 WEB = ARREL / "web"
 COLORS = {"verd", "blau", "taronja", "lila", "rosa", "turquesa"}
-BARRETS = {"cap", "flor", "gorra", "barretina", "busseig", "paraigua", "corona", "mag"}
+BARRETS = {"cap", "flor", "gorra", "barretina", "busseig", "paraigua", "corona", "mag",
+           "bolet", "palla", "astronauta"}
+JOCS = {"pluja", "nenufars", "castell", "regata", "cuques", "orquestra", "drac"}
+SENSE_ESTRELLES = {"lliure", "repas", "dia"}
+MEDALLES = range(60, 201, 20)  # pulsacions per minut
 MAX_COS = 64 * 1024
 
 ESQUEMA = """
@@ -46,7 +50,9 @@ CREATE TABLE IF NOT EXISTS sessions (
   ppm REAL NOT NULL,
   punts INTEGER NOT NULL,
   segons REAL NOT NULL,
-  quan TEXT NOT NULL DEFAULT (datetime('now','localtime'))
+  quan TEXT NOT NULL DEFAULT (datetime('now','localtime')),
+  joc TEXT,
+  vel REAL NOT NULL DEFAULT 0
 );
 CREATE INDEX IF NOT EXISTS sessions_jugador ON sessions(jugador, quan);
 CREATE TABLE IF NOT EXISTS encerts (
@@ -96,6 +102,11 @@ class Dades:
         with closing(self.obre()) as c:
             c.execute("PRAGMA journal_mode=WAL")
             c.executescript(ESQUEMA)
+            # Bases de dades de la v0.1.0: només hi havia la pluja i no es desava quin joc era.
+            columnes = {f["name"] for f in c.execute("PRAGMA table_info(sessions)")}
+            for nom, tipus in (("joc", "TEXT"), ("vel", "REAL NOT NULL DEFAULT 0")):
+                if nom not in columnes:
+                    c.execute(f"ALTER TABLE sessions ADD COLUMN {nom} {tipus}")
 
     def copia(self):
         """Còpia coherent al costat de la base de dades, perquè el sistema de còpies la pugui llegir en calent."""
@@ -134,6 +145,17 @@ class Dades:
             "SELECT COALESCE(MAX(punts),0) FROM sessions WHERE jugador=? AND llico='lliure'", (jid,)).fetchone()[0]
         j["ritme"] = [r[0] for r in c.execute(
             "SELECT ppm FROM sessions WHERE jugador=? AND completa=1 AND ppm>0 ORDER BY id", (jid,))]
+        # Una sessió completa sense joc és de la v0.1.0: era la pluja.
+        j["jocs"] = {r["nom"]: {"cops": r["cops"], "darrer": r["darrer"], "record": r["record"]} for r in c.execute(
+            "SELECT COALESCE(joc,'pluja') AS nom, COUNT(*) AS cops, MAX(id) AS darrer, "
+            "COALESCE(MAX(CASE WHEN llico='lliure' THEN punts END),0) AS record "
+            "FROM sessions WHERE jugador=? AND completa=1 GROUP BY nom", (jid,))}
+        f = c.execute("SELECT vel FROM sessions WHERE jugador=? AND joc='regata' AND completa=1 AND vel>0 "
+                      "ORDER BY id DESC LIMIT 1", (jid,)).fetchone()
+        j["regata"] = f["vel"] if f else 0
+        vel = c.execute("SELECT COALESCE(MAX(vel),0) FROM sessions WHERE jugador=? AND completa=1 "
+                        "AND llico LIKE 'v-%' AND precisio>=0.9", (jid,)).fetchone()[0]
+        j["medalles"] = [m for m in MEDALLES if vel >= m]
         return j
 
     def crea(self, c, d):
@@ -166,8 +188,10 @@ class Dades:
         completa = d.get("completa") is True
         prec, ppm = nombre(d, "precisio", 1), nombre(d, "ppm", 400)
         punts, segons = int(nombre(d, "punts", 10**8)), nombre(d, "segons", 4 * 3600)
-        c.execute("INSERT INTO sessions(jugador,llico,completa,precisio,ppm,punts,segons) VALUES (?,?,?,?,?,?,?)",
-                  (jid, llico, completa, prec, ppm, punts, segons))
+        joc = None if d.get("joc") is None else tria(d["joc"], JOCS, "Joc")
+        vel = nombre(d, "vel", 2000)
+        c.execute("INSERT INTO sessions(jugador,llico,completa,precisio,ppm,punts,segons,joc,vel) "
+                  "VALUES (?,?,?,?,?,?,?,?,?)", (jid, llico, completa, prec, ppm, punts, segons, joc, vel))
         for tipus, clau, llarg in (("tecla", "tecles", 1), ("paraula", "paraules", 80)):
             taula = d.get(clau, {})
             if not isinstance(taula, dict) or len(taula) > 300:
@@ -180,7 +204,7 @@ class Dades:
                           "be=be+excluded.be, malament=malament+excluded.malament",
                           (jid, tipus, que, int(nombre(p, "be", 10**5)), int(nombre(p, "malament", 10**5))))
         guanyades = 0
-        if completa and llico not in ("lliure", "repas"):
+        if completa and llico not in SENSE_ESTRELLES:
             guanyades = estrelles(prec)
             c.execute("INSERT INTO llicons(jugador,llico,estrelles,precisio,ppm) VALUES (?,?,?,?,?) "
                       "ON CONFLICT DO UPDATE SET estrelles=MAX(estrelles,excluded.estrelles), "
@@ -283,6 +307,8 @@ def fes_gestor(dades, xarxes=()):
                 self.respon(e.codi, {"error": str(e)})
             except ValueError:
                 self.respon(400, {"error": "Petició no vàlida"})
+            except ConnectionError:  # el navegador ha marxat abans d'acabar
+                self.close_connection = True
 
         do_GET = do_HEAD = do_POST = do_PATCH = do_DELETE = atén
 

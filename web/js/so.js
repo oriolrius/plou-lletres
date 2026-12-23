@@ -65,6 +65,12 @@ function makeSounds() {
 
   return {
     out,
+    /* Marimba suau per a l'orquestra. */
+    nota: (at, freq) => {
+      tone({ at, freq, peak: 0.5, attack: 0.004, hold: 0.03, tau: 0.16 });
+      tone({ at, freq: freq * 4, peak: 0.1, attack: 0.001, tau: 0.03 });
+      hiss({ at, peak: 0.05, tau: 0.004, shape: ["bandpass", 1800, 1] });
+    },
     /* A 150 Hz thump, a tick whose pitch changes on every press, and a snap of high noise. */
     click: at => {
       const tick = rand(1700, 2300);
@@ -123,6 +129,7 @@ export function so(nom, retard = 0) {
   darrer[nom] = ara;
   sfx[nom](ac.currentTime + retard);
 }
+export function sonaNota(freq) { if (actiu && audio()) sfx.nota(ac.currentTime, freq); }
 export const soActiu = () => actiu;
 export function canviaSo() {
   actiu = !actiu;

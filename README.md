@@ -2,18 +2,40 @@
 
 Joc web en català per aprendre mecanografia, pensat per a nens a partir de 8 anys.
 
-*A Catalan touch-typing game for children: short finger lessons, then a word rain with the words they have just practised.*
+*A Catalan touch-typing game for children: short finger lessons, then one of seven games with the words they have just practised.*
 
 ![Mapa del joc](docs/mapa.png)
 
-Cada lliçó té quatre passos:
+Cada grup de tecles té tres lliçons (aprendre, combinar i paraules), i cada lliçó nova té quatre passos:
 
 1. **Dits**: quina tecla és i amb quin dit es prem.
 2. **Tecles**: exercicis sense rellotge ni puntuació.
 3. **Paraules**: una a una; les fallades tornen a sortir al final.
-4. **Pluja**: cauen les paraules que s'acaben de practicar i la granota se les menja.
+4. **Joc**: amb les paraules que s'acaben de practicar. El joc canvia a cada lliçó.
 
-Són 28 lliçons en 5 mons: fila del mig, fila de dalt, fila de baix, accents i majúscules, i frases. La velocitat de la pluja surt del ritme real de cada jugador. Les estrelles premien la precisió, no la velocitat.
+Són 109 lliçons en 8 mons: fila del mig, fila de dalt, fila de baix, accents i majúscules, frases, combinacions freqüents, contes i velocitat. La velocitat de tots els jocs surt del ritme real de cada jugador. Les estrelles premien la precisió; la velocitat té medalles a part, de 60 a 200 pulsacions per minut.
+
+L'**entrenament del dia** són rondes que no s'acaben mai, fetes amb les tecles i les paraules que més costen a cada jugador. La meta és de 15 minuts al dia. Per arribar a 200 pulsacions per minut cal practicar molts mesos: el curs ensenya les tecles i l'entrenament hi posa les hores.
+
+## Els jocs
+
+| Joc | Què s'hi fa | Què entrena |
+|---|---|---|
+| Castell | Cada paraula fa pujar una granota; els errors el fan trontollar | Precisió, sense rellotge |
+| Orquestra | Les lletres es premen a temps i sona una melodia | Ritme regular |
+| Nenúfars | Dues paraules, dos camins per creuar l'estany | Decidir de pressa |
+| Cuques de llum | La paraula s'apaga i s'escriu de memòria | No mirar el teclat, ortografia |
+| Regata | Una barca contra la teva última marca | Velocitat sostinguda |
+| Pluja | Paraules que cauen | Reacció |
+| El drac | Final de cada món: acabar la línia abans que tregui foc | Tot el que s'ha après |
+
+Tots són també a la **Sala de jocs**, amb rècords.
+
+| | |
+|---|---|
+| ![Castell](docs/castell.png) | ![Nenúfars](docs/nenufars.png) |
+| ![Orquestra](docs/orquestra.png) | ![Cuques de llum](docs/cuques.png) |
+| ![Regata](docs/regata.png) | ![El drac](docs/drac.png) |
 
 Cada jugador tria el seu nom en començar, sense contrasenya. El progrés es desa a SQLite, a `dades/plou-lletres.db`.
 
